@@ -1,0 +1,32 @@
+.loginBtn {
+    color: white !important;
+    width:50% !important;
+    /* margin: 0 auto !important; */
+    background: rgb(10,97,255) !important;
+    background: linear-gradient(117deg, rgba(10,97,255,1) 17%, rgba(9,121,11,1) 55%) !important;
+}
+.ant-card-body {
+    width: 100% !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.custom-input {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    outline: none;
+    box-shadow: none;
+    background-color: transparent !important;
+    border-radius: 0; /* If you also want to remove border-radius */
+  }
+  .custom-input .ant-input-group-addon {
+    background-color: transparent !important;
+}
+.ant-input-affix-wrapper-focused {
+    box-shadow: none !important;
+}
+.ant-input-affix-wrapper {
+     padding: 4px 11px 4px 0 !important;
+}

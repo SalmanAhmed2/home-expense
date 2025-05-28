@@ -1,0 +1,13 @@
+.radioBtns .ant-radio-checked .ant-radio-inner {
+  border-color: #1aae4c !important;
+  background-color: #1aae4c !important;
+}
+.submitBtn {
+  color: #fff !important;
+  background-color: #1aae4c !important;
+  border-color: #1aae4c !important;
+  margin: 20px 0 !important;
+}
+.ant-card-body {
+  justify-content: center !important;
+}
