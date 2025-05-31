@@ -11,7 +11,7 @@ import { clearReviews, getReviews } from "./utils/review";
 import Expenses from "./pages/Expenses";
 import Create from "./pages/Create";
 import ProtectedRoute from "./Auth/ProtectedRoute";
-import HomePage from "./pages/Home";
+// import HomePage from "./pages/Home";
 import Records from "./pages/Records";
 import LoginPage from "./pages/Login";
 
@@ -24,39 +24,7 @@ const App = () => {
     setIsOnline(navigator.onLine);
   };
 
-  async function fetchData(dat: any) {
-    const userData: any = localStorage.getItem("token");
-    const credition = JSON.parse(userData);
-    var myHeaders = new Headers();
-    myHeaders.append("Authorization", `Bearer ${credition}`);
-    var requestOptions: any = {
-      method: "POST",
-      headers: myHeaders,
-      body: JSON.stringify(dat),
-      redirect: "follow",
-    };
-    try {
-      const response = await fetch(
-        "https://dibv1.survit.io/api/insert_data.php",
-        requestOptions
-      );
-      const data = await response.json();
-
-      if (response?.status === 200) {
-        if (data?.response?.msg === "Inserted Successfully") {
-          await updateCount(dat?.length + counts);
-          clearReviews();
-        } else if (data?.response?.msg === "Not Inserted") {
-          if (isOnline && dat?.length) {
-            message.warning("Session Expired. Please Log In Again.");
-            localStorage.clear();
-          }
-        }
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  }
+ 
 
   useEffect(() => {
     // Add event listeners to track changes in online status
@@ -87,7 +55,7 @@ const App = () => {
             brating: item?.brating,
             brm: item?.brm,
           }));
-          fetchData(dat);
+          
         }
       });
     }
@@ -95,15 +63,15 @@ const App = () => {
   return (
     <Router>
       <Routes>
-        <Route path="/expenses" element={<Expenses />} />
+        <Route path="/" element={<Expenses />} />
         <Route path="/create" element={<Create />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route
+        {/* <Route
           path="/"
           element={
             <ProtectedRoute children={<HomePage isOnline={isOnline} />} />
           }
-        />
+        /> */}
         <Route
           path="/records"
           element={
