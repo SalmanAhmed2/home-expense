@@ -5,9 +5,8 @@ import {
   Route,
   // useNavigate,
 } from "react-router-dom";
-import { message } from "antd";
-import { getCount, updateCount } from "./utils/totalEntries";
-import { clearReviews, getReviews } from "./utils/review";
+import { getCount } from "./utils/totalEntries";
+import { getReviews } from "./utils/review";
 import Expenses from "./pages/Expenses";
 import Create from "./pages/Create";
 import ProtectedRoute from "./Auth/ProtectedRoute";
@@ -17,14 +16,14 @@ import LoginPage from "./pages/Login";
 
 const App = () => {
   const [counts, setCounts] = useState(0);
+  console.log(counts);
+
   // const navigation = useNavigate();
   const [isOnline, setIsOnline] = useState<boolean>(navigator.onLine);
 
   const handleOnlineStatusChange = () => {
     setIsOnline(navigator.onLine);
   };
-
- 
 
   useEffect(() => {
     // Add event listeners to track changes in online status
@@ -55,7 +54,7 @@ const App = () => {
             brating: item?.brating,
             brm: item?.brm,
           }));
-          
+          console.log(dat);
         }
       });
     }

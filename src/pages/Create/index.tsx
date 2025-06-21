@@ -130,17 +130,8 @@ const Create = () => {
                     current && current > dayjs().endOf("day")
                   }
                 />
-                {/* <Input
-                type="date"
-                disabled={dayjs(values.date) > dayjs(new Date())}
-                // disabledDate={disablePastDates}
-                // className="custom-input"
-                name="date"
-                value={values.date}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                /> */}
               </Form.Item>
+
               <span className="my-8 items-center justify-center flex w-full">
                 <Button
                   loading={loading}

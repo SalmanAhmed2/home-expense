@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { ref, get, child, remove } from "firebase/database";
+import { ref, get, child, remove, set } from "firebase/database";
 import { database } from "../../firebase";
-import { Button, message, List } from "antd";
+import { Button, message, List, Form, Input } from "antd";
 import { useNavigate } from "react-router";
 import VirtualList from "rc-virtual-list";
 import { DeleteOutlined } from "@ant-design/icons";
@@ -9,12 +9,20 @@ import Logo from "../../../public/logo.png";
 
 const Expenses = () => {
   const navigation = useNavigate();
+  const [totals, setTotals] = useState("");
+  const [total, setTotal] = useState("");
+  const [modal, setModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState<any>(null);
-  console.log(userData, "=======userData");
 
   const readData = () => {
     setLoading(true);
+    get(child(ref(database), "total")).then((res) => {
+      if (res?.exists()) {
+        setTotals(res?.val());
+        setModal(false);
+      }
+    });
     get(child(ref(database), "expense"))
       .then((snapshot: any) => {
         if (snapshot?.exists()) {
@@ -23,6 +31,7 @@ const Expenses = () => {
             id,
             ...item,
           }));
+
           setUserData(expenses);
           setLoading(false);
 
@@ -51,18 +60,62 @@ const Expenses = () => {
       setLoading(false);
     }
   };
+  const handleSubmit = async () => {
+    try {
+      await set(ref(database, "total"), total)?.then((resp) => resp);
+      setModal(false);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   useEffect(() => {
     readData();
   }, []);
+  const totalCosts = userData?.reduce(
+    (it: any, nn: any) => it?.cost + nn?.cost
+  );
   return (
     <div className="w-full h-full flex flex-col justify-center items-center bg-white">
+      <button className="loginBtn my-4" onClick={() => {}}>
+        Add Total
+      </button>
+      {modal ? (
+        <div className="flex flex-col justify-center items-center">
+          <Form.Item label="" className="w-full">
+            <Input
+              className="bg-white custom-input text-black w-full"
+              value={total}
+              placeholder="Total Rupees"
+              onChange={(e: any) => {
+                const ra = e?.target?.value;
+                setTotal(ra);
+              }}
+            />
+          </Form.Item>
+          <button className="loginBtn" onClick={handleSubmit}>
+            Submit
+          </button>
+        </div>
+      ) : (
+        <div className="flex justify-between gap-5">
+          <div className="text-black font-bold text-lg">
+            {totals ? "Total Rs." : ""}
+            <span className="text-blue-800">{totals}</span>
+          </div>
+          <div className="text-black font-bold text-lg">
+            {totals ? "Remaining Rs." : ""}
+            <span className="text-green-800">{Number(totals) - totalCosts}</span>
+          </div>
+        </div>
+      )}
+
       <div className="h-1/5">
         <img src={Logo} height={40} width={150} />
       </div>
-      <div className="w-full h-3/4 px-2 flex flex-col justify-center">
-        <h1 className="text-2xl text-gray-900 font-semibold text-center">
+      <div className="w-full h-3/4 px-2 flex flex-col justify-start mt-4">
+        {/* <h1 className="text-2xl text-gray-900 font-semibold text-center">
           Daily Expenses List
-        </h1>
+        </h1> */}
         <div className="w-full flex justify-end">
           <Button
             className="loginBtn w-full my-4"
@@ -71,41 +124,12 @@ const Expenses = () => {
             Create New
           </Button>
         </div>
-        {/* <Table
-          loading={loading}
-          dataSource={userData}
-          columns={[
-            {
-              title: "Title",
-              dataIndex: "title",
-              key: "title",
-            },
-            {
-              title: "Cost",
-              dataIndex: "cost",
-              key: "cost",
-            },
-            {
-              title: "Date",
-              dataIndex: "date",
-              key: "date",
-            },
-            {
-              title: "Actions",
-              key: "actions",
-              render: ({ id }) => (
-                <span onClick={() => handleDelete({ id })}>
-                  <DeleteOutlined />
-                </span>
-              ),
-            },
-          ]}
-        /> */}
+
         {userData?.length && !loading ? (
           <List loading={loading}>
             <VirtualList
               data={userData}
-              height={450}
+              height={350}
               itemHeight={47}
               itemKey="id"
               className="px-4"
@@ -117,11 +141,11 @@ const Expenses = () => {
                     description={item.date}
                   />
                   <div className="flex gap-2 justify-end items-center">
-                    <div>Rs.{item?.cost}</div>
+                    <div className="text-red-700 font-bold">Rs.{item?.cost}</div>
 
-                    <span onClick={() => handleDelete({ id: item?.id })}>
+                    {/* <span onClick={() => handleDelete({ id: item?.id })}>
                       <DeleteOutlined />
-                    </span>
+                    </span> */}
                   </div>
                 </List.Item>
               )}
