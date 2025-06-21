@@ -82,12 +82,14 @@ const Expenses = () => {
   useEffect(() => {
     readData();
   }, []);
-  const totalCosts = userData?.reduce(
-    (it: any, nn: any) => it?.cost + nn?.cost
-  );
+  const totalCosts = userData
+    ?.map((it: any) => it?.cost)
+    ?.reduce((it: any, nn: any) => it + nn);
+  console.log(userData);
+
   return (
     <div className="w-full h-full flex flex-col justify-center items-center bg-white">
-      <button className="loginBtn my-4" onClick={() => {}}>
+      <button className="loginBtn my-4" onClick={() => setModal(true)}>
         Add Total
       </button>
       {modal ? (
@@ -116,7 +118,7 @@ const Expenses = () => {
           <div className="text-black font-bold text-lg">
             {totals ? "Remaining Rs." : ""}
             <span className="text-green-800">
-              {Number(totals) - totalCosts}
+              {Number(totals) - Number(totalCosts)}
             </span>
           </div>
         </div>
