@@ -1,10 +1,21 @@
 import { useEffect, useState } from "react";
-import { ref, get, child, remove, set } from "firebase/database";
+import {
+  ref,
+  get,
+  child,
+  // remove,
+  set,
+} from "firebase/database";
 import { database } from "../../firebase";
-import { Button, message, List, Form, Input } from "antd";
+import {
+  Button, //message,
+  List,
+  Form,
+  Input,
+} from "antd";
 import { useNavigate } from "react-router";
 import VirtualList from "rc-virtual-list";
-import { DeleteOutlined } from "@ant-design/icons";
+// import { DeleteOutlined } from "@ant-design/icons";
 import Logo from "../../../public/logo.png";
 
 const Expenses = () => {
@@ -48,18 +59,18 @@ const Expenses = () => {
         setLoading(false);
       });
   };
-  const handleDelete = async ({ id }: any) => {
-    setLoading(true);
-    try {
-      await remove(ref(database, `expense/${id}`));
-      message.success("Expense deleted successfully!");
-      readData();
-    } catch (error) {
-      console.error("Delete failed:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  // const handleDelete = async ({ id }: any) => {
+  //   setLoading(true);
+  //   try {
+  //     await remove(ref(database, `expense/${id}`));
+  //     message.success("Expense deleted successfully!");
+  //     readData();
+  //   } catch (error) {
+  //     console.error("Delete failed:", error);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
   const handleSubmit = async () => {
     try {
       await set(ref(database, "total"), total)?.then((resp) => resp);
@@ -104,7 +115,9 @@ const Expenses = () => {
           </div>
           <div className="text-black font-bold text-lg">
             {totals ? "Remaining Rs." : ""}
-            <span className="text-green-800">{Number(totals) - totalCosts}</span>
+            <span className="text-green-800">
+              {Number(totals) - totalCosts}
+            </span>
           </div>
         </div>
       )}
@@ -141,7 +154,9 @@ const Expenses = () => {
                     description={item.date}
                   />
                   <div className="flex gap-2 justify-end items-center">
-                    <div className="text-red-700 font-bold">Rs.{item?.cost}</div>
+                    <div className="text-red-700 font-bold">
+                      Rs.{item?.cost}
+                    </div>
 
                     {/* <span onClick={() => handleDelete({ id: item?.id })}>
                       <DeleteOutlined />
