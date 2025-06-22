@@ -13,7 +13,7 @@ import {
   Form,
   Input,
 } from "antd";
-import { useLocation, useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import VirtualList from "rc-virtual-list";
 // import { DeleteOutlined } from "@ant-design/icons";
 import Logo from "../../../public/logo.png";
@@ -21,8 +21,6 @@ import Logo from "../../../public/logo.png";
 const Expenses = () => {
   const navigation = useNavigate();
   const { id } = useParams();
-
-  const location = useLocation();
   const [totals,setTotals]=useState("")
   const [total, setTotal] = useState("");
   const [modal, setModal] = useState(false);
