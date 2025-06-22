@@ -8,17 +8,12 @@ module.exports = {
   darkMode: "class", // or 'media' or 'class'
   theme: {
     extend: {
-      
-     
       spacing: {
         65: "17.5rem",
       },
     },
     fontFamily: {
-      // sans: ["Inter", "sans-serif"],
-      // poppins: ["Poppins", "Inter", "sans-serif"],
-      // avantBold: ["AvantBold"],
-      // inkFree: ["inkFree"],
+      nunito: ['"Nunito"', "sans-serif"],
     },
     screens: {
       customScreen: "320px",

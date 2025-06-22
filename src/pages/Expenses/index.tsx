@@ -4,26 +4,27 @@ import {
   get,
   child,
   // remove,
-  set,
+  // set,
 } from "firebase/database";
 import { database } from "../../firebase";
 import {
   Button, //message,
   List,
-  Form,
-  Input,
+  // Form,
+  // Input,
 } from "antd";
 import { useNavigate, useParams } from "react-router";
 import VirtualList from "rc-virtual-list";
 // import { DeleteOutlined } from "@ant-design/icons";
 import Logo from "../../../public/logo.png";
+import { DoubleLeftOutlined, FileAddOutlined } from "@ant-design/icons";
 
 const Expenses = () => {
   const navigation = useNavigate();
   const { id } = useParams();
-  const [totals,setTotals]=useState("")
-  const [total, setTotal] = useState("");
-  const [modal, setModal] = useState(false);
+  const [totals, setTotals] = useState("");
+  // const [total, setTotal] = useState("");
+  // const [modal, setModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState<any>(null);
 
@@ -74,14 +75,14 @@ const Expenses = () => {
   //     setLoading(false);
   //   }
   // };
-  const handleSubmit = async () => {
-    try {
-      await set(ref(database, "total"), total)?.then((resp) => resp);
-      setModal(false);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  // const handleSubmit = async () => {
+  //   try {
+  //     await set(ref(database, "total"), total)?.then((resp) => resp);
+  //     setModal(false);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
   useEffect(() => {
     readData();
   }, []);
@@ -91,51 +92,40 @@ const Expenses = () => {
 
   return (
     <div className="w-full h-full flex flex-col justify-center items-center bg-white">
-      {modal ? (
-        <div className="flex flex-col justify-center items-center">
-          <Form.Item label="" className="w-full">
-            <Input
-              className="bg-white custom-input text-black w-full"
-              value={total}
-              placeholder="Total Rupees"
-              onChange={(e: any) => {
-                const ra = e?.target?.value;
-                setTotal(ra);
-              }}
-            />
-          </Form.Item>
-          <button className="loginBtn" onClick={handleSubmit}>
-            Submit
-          </button>
-        </div>
-      ) : (
-        <div className="flex justify-between gap-5">
-          <div className="text-black font-bold text-lg">
-            {totals ? "Total Rs." : ""}
-            <span className="text-blue-800">{totals}</span>
-          </div>
-          <div className="text-black font-bold text-lg">
-            {totals ? "Remaining Rs." : ""}
-            <span className="text-green-800">
-              {Number(totals) - Number(totalCosts)}
-            </span>
-          </div>
-        </div>
-      )}
-
       <div className="h-1/5">
         <img src={Logo} height={40} width={150} />
       </div>
+      <div className="flex justify-between gap-5 w-full px-4">
+        <div className="text-black w-1/2 text-center flex flex-col rounded-xl mt-4 p-4  font-bold bg-green-300">
+          <span>{totals ? "Total Income" : ""}</span>
+          <span className="text-green-800"> Rs.{totals}</span>
+        </div>
+        <div className="text-black w-1/2 text-center  flex flex-col rounded-xl mt-4 p-4 font-bold bg-red-300">
+          <span>{totals ? "Remaining" : ""}</span>
+          <span className="text-red-800">
+            Rs.{Number(totals) - Number(totalCosts)}
+          </span>
+        </div>
+      </div>
+
       <div className="w-full h-3/4 px-2 flex flex-col justify-start mt-4">
         {/* <h1 className="text-2xl text-gray-900 font-semibold text-center">
           Daily Expenses List
         </h1> */}
-        <div className="w-full flex justify-end">
+        <div className="w-full flex justify-center gap-5">
           <Button
-            className="loginBtn w-full my-4"
+            className="bg-blue-950 text-white flex items-center justify-center w-1/2 my-4"
             onClick={() => navigation(`/create/${id}`)}
+            icon={<FileAddOutlined />}
           >
             Create New
+          </Button>
+          <Button
+            className="bg-green-950 text-white flex items-center justify-center w-1/2 my-4"
+            onClick={() => navigation(`/`)}
+            icon={<DoubleLeftOutlined />}
+          >
+            Income List
           </Button>
         </div>
 

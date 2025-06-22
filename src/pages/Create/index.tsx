@@ -1,17 +1,19 @@
-import { useState } from "react";
-import { push, ref } from "firebase/database";
+import { useEffect, useState } from "react";
+import { child, get, push, ref } from "firebase/database";
 import { Formik } from "formik";
 import { useNavigate, useParams } from "react-router";
-import { Form, DatePicker, Input, Button, message } from "antd";
+import { Form, DatePicker, Input, Button, message, Spin } from "antd";
 import * as Yup from "yup";
 import { database } from "../../firebase";
 import dayjs from "dayjs";
 import Logo from "../../../public/logo.png";
-
+import { ArrowLeftOutlined, DoubleLeftOutlined } from "@ant-design/icons";
 
 const Create = () => {
   const { id } = useParams();
-  const [loading, setLoading] = useState(false);
+  const [totalCosts, setTotalCosts] = useState("");
+  const [totals, setTotals] = useState("");
+  const [loading, setLoading] = useState(true);
   const navigation = useNavigate();
   const initialValues = {
     title: "",
@@ -19,24 +21,12 @@ const Create = () => {
     date: new Date()?.toDateString(),
   };
 
-  //   const writeData =async () => {
-  //     setLoading(true);
-  //     try {
-  //       await set(ref(database, "expense"), values);
-  //       message.success("Record added successfully!");
-  //       navigation("/expenses");
-  //     } catch (error) {
-  //       console.log(error);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-
   const handleSubmit = async (values: any) => {
     setLoading(true);
     try {
       await push(ref(database, `total/${id}/expense`), values);
       // await push(ref(database, "expense"), values);
+      setLoading(false);
       message.success("Record added successfully!");
       navigation(`/expense/${id}`);
     } catch (error) {
@@ -45,24 +35,78 @@ const Create = () => {
       setLoading(false);
     }
   };
-  console.log();
+  const readData = () => {
+    setLoading(true);
+    get(child(ref(database), `total/${id}`))
+      .then((res) => {
+        if (res?.exists()) {
+          const data = res?.val();
+          setTotals(data?.title);
+          const dats = Object?.values(data?.expense);
+          const totals = dats
+            ?.map((it: any) => it?.cost)
+            ?.reduce((it: any, nn: any) => it + nn);
+
+          setTotalCosts(totals);
+          setLoading(false);
+          // setModal(false);
+        }
+      })
+      .catch((err: any) => {
+        console.log(err);
+        setLoading(false);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+  useEffect(() => {
+    readData();
+  }, []);
 
   return (
     <div className="bg-white w-full h-full flex flex-col items-center justify-center">
       <div className="h-1/5">
         <img src={Logo} height={40} width={150} />
       </div>
-
-      <div className="h-3/4 w-full flex flex-col items-center justify-center">
+      {totalCosts && totals ? (
+        <div className="flex justify-between gap-5 w-full px-4">
+          <div className="text-black w-1/2 text-center flex flex-col rounded-xl mt-4 p-4  font-bold bg-green-300">
+            <span>{totals ? "Total Income" : ""}</span>
+            <span className="text-green-800"> Rs.{totals}</span>
+          </div>
+          <div className="text-black w-1/2 text-center  flex flex-col rounded-xl mt-4 p-4 font-bold bg-red-300">
+            <span>{totals ? "Remaining" : ""}</span>
+            <span className="text-red-800">
+              Rs.{Number(totals) - Number(totalCosts)}
+            </span>
+          </div>
+        </div>
+      ) : null}
+      {loading ? (
+        <div className="h-[96px] flex items-center justify-start">
+          <Spin />
+        </div>
+      ) : (
+        ""
+      )}
+      <div className="mt-4 h-3/4 w-full flex flex-col items-center">
         <h1 className="text-gray-900  text-2xl font-semibold">Create Form</h1>
-        <div className="w-full flex justify-end my-4 px-4">
-          <button
-            className="loginBtn py-1 w-1/2"
-            type="button"
-            onClick={() => navigation("/")}
+        <div className="w-full gap-5 flex justify-center my-4 px-4">
+          <Button
+            className="bg-red-700 text-white flex items-center w-1/2"
+            onClick={() => navigation(`/expense/${id}`)}
+            icon={<ArrowLeftOutlined />}
           >
-            Back to list
-          </button>
+            Expense list
+          </Button>
+          <Button
+            className="bg-green-900 text-white flex items-center w-1/2"
+            onClick={() => navigation(`/`)}
+            icon={<DoubleLeftOutlined />}
+          >
+            Income list
+          </Button>
         </div>
         <Formik
           initialValues={initialValues}

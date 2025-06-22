@@ -1,6 +1,6 @@
 {
     "name": "Home Expenses PWA App",
-    "short_name": "Testing App",
+    "short_name": "Home Expenses",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#ffffff",

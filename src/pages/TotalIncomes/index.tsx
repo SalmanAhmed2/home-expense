@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import {
+  Button,
   // Button, //message,
   // List,
   Form,
@@ -11,6 +12,12 @@ import { child, get, push, ref } from "firebase/database";
 import { database } from "../../firebase";
 import { useNavigate } from "react-router-dom";
 import Logo from "/logo.png";
+import {
+  CaretDownOutlined,
+  DoubleRightOutlined,
+  FileAddOutlined,
+  PlusCircleOutlined,
+} from "@ant-design/icons";
 
 const TotalIncomes = () => {
   const navigation = useNavigate();
@@ -94,9 +101,13 @@ const TotalIncomes = () => {
             }}
           />
         </Form.Item>
-        <button className="loginBtn" onClick={handleSubmit}>
-          Add New Icome
-        </button>
+        <Button
+          icon={<FileAddOutlined />}
+          className="bg-blue-700 text-white flex justify-center items-center"
+          onClick={handleSubmit}
+        >
+          Add New Income
+        </Button>
       </div>
       <div className="mt-4 flex w-full flex-col gap-5 h-[400px] overflow-auto">
         {loading ? <Spin size="large" /> : null}
@@ -105,25 +116,30 @@ const TotalIncomes = () => {
           ? totals?.map((it: any) => (
               <div
                 key={it?.item?.id}
-                className="w-full bg-[#f2f2f2] cursor-pointer py-2 flex border-b-2 justify-start items-center gap-5 px-2"
+                className="w-full bg-gradient-to-r from-green-200 to-blue-200 py-2 flex border-b-2 items-center gap-5 px-2"
               >
-                <div
-                  onClick={() =>
-                    navigation(`/expense/${it?.id}`, {
-                      state: { total: it?.item?.title },
-                    })
-                  }
-                  className="text-black font-bold"
-                >
-                  {it?.item?.title ? "Income Rs." : ""}
-                  <span className="text-blue-800">{it?.item?.title}</span>
+                <div className="text-black  w-2/5 bg-white text-center flex flex-col rounded-xl mt-4 px-2  font-bold">
+                  <span className="text-center  text-sm">
+                    <CaretDownOutlined />
+                    {it?.item?.title ? "Income" : ""}
+                  </span>
+                  <span className="text-green-800"> Rs.{it?.item?.title}</span>
                 </div>
-                <div className="text-black font-bold">
-                  {it?.item?.title ? "Remaining Rs." : ""}
-                  <span className="text-green-800">
-                    {Number(it?.item?.title) - Number(it?.exp || 0)}
+                <div className="text-black bg-white w-2/5 text-center flex flex-col rounded-xl mt-4 px-2  font-bold ">
+                  <span className="text-center text-sm">
+                    <PlusCircleOutlined /> {it?.item?.title ? "Remains" : ""}
+                  </span>
+                  <span className="text-red-800">
+                    Rs.{Number(it?.item?.title) - Number(it?.exp || 0)}
                   </span>
                 </div>
+
+                <button
+                  className=" px-2 text-black flex justify-center items-center text-sm"
+                  onClick={() => navigation(`/expense/${it?.id}`)}
+                >
+                  <DoubleRightOutlined size={20} />
+                </button>
               </div>
             ))
           : null}
