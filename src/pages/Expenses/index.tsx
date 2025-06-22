@@ -13,14 +13,17 @@ import {
   Form,
   Input,
 } from "antd";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router";
 import VirtualList from "rc-virtual-list";
 // import { DeleteOutlined } from "@ant-design/icons";
 import Logo from "../../../public/logo.png";
 
 const Expenses = () => {
   const navigation = useNavigate();
-  const [totals, setTotals] = useState("");
+  const { id } = useParams();
+
+  const location = useLocation();
+  const [totals,setTotals]=useState("")
   const [total, setTotal] = useState("");
   const [modal, setModal] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -28,13 +31,15 @@ const Expenses = () => {
 
   const readData = () => {
     setLoading(true);
-    get(child(ref(database), "total")).then((res) => {
+    get(child(ref(database), `total/${id}`)).then((res) => {
       if (res?.exists()) {
-        setTotals(res?.val());
-        setModal(false);
+        console.log(res?.val());
+
+        setTotals(res?.val()?.title);
+        // setModal(false);
       }
     });
-    get(child(ref(database), "expense"))
+    get(child(ref(database), `total/${id}/expense`))
       .then((snapshot: any) => {
         if (snapshot?.exists()) {
           const data = snapshot?.val();
@@ -85,13 +90,9 @@ const Expenses = () => {
   const totalCosts = userData
     ?.map((it: any) => it?.cost)
     ?.reduce((it: any, nn: any) => it + nn);
-  console.log(userData);
 
   return (
     <div className="w-full h-full flex flex-col justify-center items-center bg-white">
-      <button className="loginBtn my-4" onClick={() => setModal(true)}>
-        Add Total
-      </button>
       {modal ? (
         <div className="flex flex-col justify-center items-center">
           <Form.Item label="" className="w-full">
@@ -134,7 +135,7 @@ const Expenses = () => {
         <div className="w-full flex justify-end">
           <Button
             className="loginBtn w-full my-4"
-            onClick={() => navigation("/create")}
+            onClick={() => navigation(`/create/${id}`)}
           >
             Create New
           </Button>

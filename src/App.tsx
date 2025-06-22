@@ -13,6 +13,7 @@ import ProtectedRoute from "./Auth/ProtectedRoute";
 // import HomePage from "./pages/Home";
 import Records from "./pages/Records";
 import LoginPage from "./pages/Login";
+import TotalIncomes from "./pages/TotalIncomes";
 
 const App = () => {
   const [counts, setCounts] = useState(0);
@@ -62,8 +63,9 @@ const App = () => {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Expenses />} />
-        <Route path="/create" element={<Create />} />
+        <Route path="/expense/:id" element={<Expenses />} />
+        <Route path="/create/:id" element={<Create />} />
+        <Route path="/" element={<TotalIncomes />} />
         <Route path="/login" element={<LoginPage />} />
         {/* <Route
           path="/"

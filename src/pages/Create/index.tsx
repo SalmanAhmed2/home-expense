@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { push, ref } from "firebase/database";
 import { Formik } from "formik";
-import { useNavigate } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { Form, DatePicker, Input, Button, message } from "antd";
 import * as Yup from "yup";
 import { database } from "../../firebase";
 import dayjs from "dayjs";
 import Logo from "../../../public/logo.png";
 
+
 const Create = () => {
+  const { id } = useParams();
   const [loading, setLoading] = useState(false);
   const navigation = useNavigate();
   const initialValues = {
@@ -33,9 +35,10 @@ const Create = () => {
   const handleSubmit = async (values: any) => {
     setLoading(true);
     try {
-      await push(ref(database, "expense"), values);
+      await push(ref(database, `total/${id}/expense`), values);
+      // await push(ref(database, "expense"), values);
       message.success("Record added successfully!");
-      navigation("/");
+      navigation(`/expense/${id}`);
     } catch (error) {
       console.log(error);
     } finally {
