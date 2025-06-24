@@ -13,10 +13,10 @@ import { database } from "../../firebase";
 import { useNavigate } from "react-router-dom";
 import Logo from "/logo.png";
 import {
-  CaretDownOutlined,
+  // CaretDownOutlined,
   DoubleRightOutlined,
   FileAddOutlined,
-  PlusCircleOutlined,
+  // PlusCircleOutlined,
 } from "@ant-design/icons";
 
 const TotalIncomes = () => {
@@ -122,17 +122,16 @@ const TotalIncomes = () => {
                 className="w-full bg-gradient-to-r from-green-200 to-blue-200 flex py-2 items-center gap-5 px-2"
               >
                 <div className="text-black  w-2/5 bg-white text-center flex flex-col rounded-xl px-2  font-bold">
-                  <span className="text-center  flex justify-center items-center gap-1 text-sm">
-                    <CaretDownOutlined />
+                  <span className="text-center text-green-600 flex justify-center items-center gap-1 text-sm">
                     {it?.item?.title ? "Income" : ""}
                   </span>
-                  <span className="text-green-800"> Rs.{it?.item?.title}</span>
+                  <span className=""> Rs.{it?.item?.title}</span>
                 </div>
                 <div className="text-black bg-white w-2/5 text-center flex flex-col rounded-xl px-2  font-bold ">
-                  <span className="text-center flex justify-center items-center gap-1 text-sm">
-                    <PlusCircleOutlined /> {it?.item?.title ? "Remains" : ""}
+                  <span className="text-center text-red-600 flex justify-center items-center gap-1 text-sm">
+                    {it?.item?.title ? "Remains" : ""}
                   </span>
-                  <span className="text-red-800">
+                  <span className="">
                     Rs.{Number(it?.item?.title) - Number(it?.exp || 0)}
                   </span>
                 </div>
