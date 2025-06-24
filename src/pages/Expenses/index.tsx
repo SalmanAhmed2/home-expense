@@ -16,7 +16,7 @@ import {
 import { useNavigate, useParams } from "react-router";
 import VirtualList from "rc-virtual-list";
 // import { DeleteOutlined } from "@ant-design/icons";
-import Logo from "../../../public/logo.png";
+import Logo from "/logo.png";
 import { DoubleLeftOutlined, FileAddOutlined } from "@ant-design/icons";
 
 const Expenses = () => {
@@ -86,9 +86,11 @@ const Expenses = () => {
   useEffect(() => {
     readData();
   }, []);
-  const totalCosts = userData
-    ?.map((it: any) => it?.cost)
-    ?.reduce((it: any, nn: any) => it + nn);
+  const totalCosts = userData?.length
+    ? userData
+        ?.map((it: any) => it?.cost)
+        ?.reduce((it: any, nn: any) => it + nn)
+    : 0;
 
   return (
     <div className="w-full h-full flex flex-col justify-center items-center bg-white">

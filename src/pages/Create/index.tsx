@@ -6,7 +6,7 @@ import { Form, DatePicker, Input, Button, message, Spin } from "antd";
 import * as Yup from "yup";
 import { database } from "../../firebase";
 import dayjs from "dayjs";
-import Logo from "../../../public/logo.png";
+import Logo from "/logo.png";
 import { ArrowLeftOutlined, DoubleLeftOutlined } from "@ant-design/icons";
 
 const Create = () => {
