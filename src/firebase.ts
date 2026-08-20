@@ -1,4 +1,5 @@
 import { initializeApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
 import { getDatabase } from "firebase/database"; // Realtime DB
 
 const firebaseConfig = {
@@ -15,4 +16,6 @@ const app = initializeApp(firebaseConfig);
 
 // Use one or both depending on your DB
 export const database = getDatabase(app); // Realtime DB
+export const auth = getAuth(app);
+
 
