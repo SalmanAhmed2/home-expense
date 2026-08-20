@@ -189,6 +189,24 @@ button {
   background: var(--gradient-neon);
   color: white;
   box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  line-height: 1;
+}
+
+/* Keep icons vertically centered with button text */
+button .anticon,
+button > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+button .anticon > svg {
+  display: block;
 }
 
 button::before {
@@ -232,10 +250,9 @@ textarea {
   padding: 1em 1.25em;
   font-family: inherit;
   font-size: 1em;
-  transition: all 0.3s var(--ease-smooth);
+  transition: border-color 0.3s var(--ease-smooth), background 0.3s var(--ease-smooth);
   background: rgba(30, 37, 66, 0.5);
   color: var(--text-primary);
-  backdrop-filter: blur(10px);
 }
 
 input::placeholder,
@@ -248,8 +265,7 @@ textarea:focus {
   outline: none;
   border-color: var(--neon-cyan);
   background: rgba(30, 37, 66, 0.7);
-  box-shadow: 0 0 0 4px rgba(0, 245, 255, 0.1), var(--shadow-neon);
-  transform: translateY(-2px);
+  box-shadow: none;
 }
 
 /* Ant Design Input Overrides */
@@ -258,13 +274,13 @@ textarea:focus {
   border: 2px solid rgba(148, 163, 184, 0.2) !important;
   border-radius: 16px !important;
   padding: 0 1.25em !important;
-  transition: all 0.3s var(--ease-smooth) !important;
+  transition: border-color 0.3s var(--ease-smooth) !important;
+  box-shadow: none !important;
 }
 
 .ant-input-affix-wrapper:focus-within {
   border-color: var(--neon-cyan) !important;
-  box-shadow: 0 0 0 4px rgba(0, 245, 255, 0.1), var(--shadow-neon) !important;
-  transform: translateY(-2px);
+  box-shadow: none !important;
 }
 
 .ant-input {
@@ -280,6 +296,38 @@ textarea:focus {
 
 .ant-input-prefix {
   margin-right: 8px !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Ant Design DatePicker Overrides */
+.ant-picker {
+  background: rgba(30, 37, 66, 0.5) !important;
+  border: 2px solid rgba(148, 163, 184, 0.2) !important;
+  border-radius: 16px !important;
+  padding: 0 1.25em !important;
+  transition: border-color 0.3s var(--ease-smooth) !important;
+  width: 100%;
+  box-shadow: none !important;
+}
+
+.ant-picker:hover,
+.ant-picker-focused {
+  border-color: var(--neon-cyan) !important;
+  box-shadow: none !important;
+}
+
+.ant-picker .ant-picker-input > input {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-size: inherit !important;
+}
+
+.ant-picker .ant-picker-input > input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.ant-picker .ant-picker-suffix,
+.ant-picker .ant-picker-clear {
   color: var(--text-secondary) !important;
 }
 
@@ -352,6 +400,11 @@ textarea:focus {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  line-height: 1;
 }
 
 .btn-gradient-cyan {

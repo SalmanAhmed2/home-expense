@@ -1,4 +1,3 @@
-import { Button } from 'antd';
 import { NavigationButtonsProps } from '../../types';
 
 const NavigationButtons = ({ buttons }: NavigationButtonsProps) => {
@@ -19,7 +18,6 @@ const NavigationButtons = ({ buttons }: NavigationButtonsProps) => {
           key={index}
           className={`
             btn-pill
-            flex items-center justify-center gap-2
             w-auto min-w-[160px]
             animate-slide-up stagger-${index + 1}
             ${getGradientClass(index)}
@@ -31,7 +29,7 @@ const NavigationButtons = ({ buttons }: NavigationButtonsProps) => {
             opacity: 0,
           }}
         >
-          <span className="text-lg">{button.icon}</span>
+          {button.icon}
           <span>{button.label}</span>
         </button>
       ))}
